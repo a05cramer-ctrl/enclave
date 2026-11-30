@@ -14,10 +14,10 @@ window.ENCLAVE_CFG = {
   RPC_FALLBACK: "https://api.mainnet-beta.solana.com",
 
   // Site links. Empty = hidden.
-  CA: "",     // $ENCLAVE mint address
-  X: "",      // https://x.com/...
-  BUY: "",    // https://pump.fun/coin/<CA>
-  CHART: "",  // https://dexscreener.com/solana/<CA>
+  CA: "6B97oYnyFaKFf4fJ1uU6EhLks2qeXdn77UMzgUMdpump",     // $ENCLAVE mint address
+  X: "https://x.com/enclaveaisol",      // https://x.com/...
+  BUY: "https://pump.fun/coin/6B97oYnyFaKFf4fJ1uU6EhLks2qeXdn77UMzgUMdpump",    // https://pump.fun/coin/<CA>
+  CHART: "https://gmgn.ai/sol/token/6B97oYnyFaKFf4fJ1uU6EhLks2qeXdn77UMzgUMdpump",  // https://dexscreener.com/solana/<CA>
 
   // Extra program ids the tx inspector may sign for (advanced; leave empty).
   EXTRA_PROGRAMS: [],
