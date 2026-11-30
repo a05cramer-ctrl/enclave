@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ENCLAVE — Your key never leaves this tab.</title>
+<meta name="description" content="An AI trading bot that runs entirely inside your browser tab. A model on your GPU reads your rule, a wallet made in this tab signs. 0.5% of every trade buys and burns $ENCLAVE.">
+<meta name="theme-color" content="#08080A">
+<link rel="icon" type="image/png" href="/brand/favicon-64.png">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ENCLAVE">
+<meta property="og:title" content="ENCLAVE — Your key never leaves this tab.">
+<meta property="og:description" content="An AI trading bot that runs entirely inside your browser tab. 0.5% of every trade buys and burns $ENCLAVE.">
+<meta property="og:url" content="https://enclave.fun/">
+<meta property="og:image" content="https://enclave.fun/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ENCLAVE — Your key never leaves this tab.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ENCLAVE — Your key never leaves this tab.">
+<meta name="twitter:description" content="An AI trading bot that runs entirely inside your browser tab. 0.5% of every trade buys and burns $ENCLAVE.">
+<meta name="twitter:image" content="https://enclave.fun/og.jpg">
+<link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/config.js"></script>
+<script src="/assets/shell.js"></script>
+</head>
+<body>
+<header class="top" data-build="0">
+  <a class="brand" href="/" aria-label="ENCLAVE home">
+    <svg class="mark" id="brand-mark" viewBox="0 0 1000 1000" aria-hidden="true">
+      <defs><mask id="m-slots"><rect width="1000" height="1000" fill="#fff"/><rect x="455" y="330" width="600" height="92" rx="46" fill="#000"/><rect x="455" y="578" width="600" height="92" rx="46" fill="#000"/><rect x="690" y="422" width="400" height="156" fill="#000"/></mask><clipPath id="m-disc"><circle cx="500" cy="500" r="325"/></clipPath></defs>
+      <circle cx="500" cy="500" r="325" fill="#F4F4F7" mask="url(#m-slots)"/>
+      <rect x="712" y="422" width="113" height="156" fill="#3DE0FF" clip-path="url(#m-disc)"/>
+    </svg>
+    <span class="word">ENCLAVE</span>
+  </a>
+  <div class="pills" aria-label="Live status">
+    <span class="pill" id="pill-model"><i></i><b>model</b> <span>…</span></span>
+    <span class="pill" id="pill-feed"><i></i><b>feed</b> <span>…</span></span>
+    <span class="pill" id="pill-rpc"><i></i><b>rpc</b> <span>…</span></span>
+    <span class="pill" id="pill-sol"><b>SOL</b> <span>…</span></span>
+  </div>
+  <nav class="links" aria-label="$ENCLAVE links">
+    <button class="lk ca" data-link="CA" hidden title="Copy contract address"><b>CA</b> <span class="ca-v"></span></button>
+    <a class="lk" data-link="X" hidden target="_blank" rel="noopener" aria-label="ENCLAVE on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+    <a class="lk" data-link="CHART" hidden target="_blank" rel="noopener">Chart</a>
+    <a class="lk buy" data-link="BUY" hidden target="_blank" rel="noopener">Buy $ENCLAVE</a>
+  </nav>
+  <button class="stop" id="btn-stop" title="Disarm every rule and halt all trading">STOP</button>
+</header>
+
+<section class="hero" data-build="1">
+  <h1>Your key never leaves <span class="nb">this tab<i>.</i></span></h1>
+  <p class="sub">An AI trading bot that runs entirely in your browser: you write the rule, your GPU reads it, a wallet made in this tab signs.</p>
+</section>
+
+<div class="device" id="device">
+  <svg class="device-outline" id="device-outline" aria-hidden="true"><path class="o-line"/></svg>
+  <div class="dev-ear" data-build="2">
+    <svg class="mark" viewBox="0 0 1000 1000" aria-hidden="true"><circle cx="500" cy="500" r="325" fill="#F4F4F7" mask="url(#m-slots)"/><rect x="712" y="422" width="113" height="156" fill="#3DE0FF" clip-path="url(#m-disc)"/></svg>
+    <span class="ear-t">ENCLAVE</span>
+    <span class="sealed" title="Wallet key, model and rules stay inside this browser tab"><i></i>sealed</span>
+  </div>
+  <div class="dev-bar" data-build="2">
+    <div class="addr-bar"><span class="mono" id="dev-host">this tab</span><span class="muted">· model, wallet and rules run here</span></div>
+    <div class="modelbox" id="modelbox">
+      <div class="mb-head"><span id="mb-title">Loading model</span><span id="mb-pct"></span></div>
+      <div class="bar"><div id="mb-bar"></div></div>
+      <div class="mb-text" id="mb-text">checking WebGPU…</div>
+    </div>
+  </div>
+
+  <div class="banners" data-build="2">
+    <div class="banner warn hidden" id="banner-fee">FEE_WALLET is not set in <code>config.js</code> — rules can't be armed until it is.</div>
+    <div class="banner stop hidden" id="banner-stop">STOPPED — every rule is disarmed and no trade will be sent. <button class="link" id="btn-unstop">Clear stop</button></div>
+    <div class="banner hidden" id="banner-armed">Rules armed. Keep this tab open — closing it stops the bot. <span id="wake-note"></span></div>
+  </div>
+
+  <main class="grid" data-build="3">
+    <!-- RULE -->
+    <section class="card" id="card-rule">
+      <h2>Rule <span class="h-note">plain English in, strategy out</span></h2>
+      <textarea id="rule-text" rows="3" aria-label="Your trading rule" placeholder="buy 0.2 sol of every new coin with cat in the name if dev buy under 1 sol, take profit 2x, stop loss 30%"></textarea>
+      <div class="examples" id="examples"></div>
+      <div class="row">
+        <button class="primary" id="btn-parse">Parse rule</button>
+        <span class="muted small" id="parse-src"></span>
+      </div>
+      <div id="parsed" class="parsed hidden">
+        <div class="chips" id="chips"></div>
+        <div class="msgs" id="parse-msgs"></div>
+        <details class="raw"><summary>JSON</summary><pre id="parsed-json"></pre></details>
+        <label class="confirm"><input type="checkbox" id="chk-confirm"> This is what I want. Trade it with real SOL.</label>
+        <button class="primary" id="btn-arm" disabled>Arm rule</button>
+      </div>
+      <h3>Armed rules</h3>
+      <ul class="rules" id="rules"><li class="muted">No rules yet.</li></ul>
+      <h3>Activity</h3>
+      <ol class="log" id="log"></ol>
+    </section>
+
+    <!-- PROOF -->
+    <section class="card proof-card" id="card-net">
+      <h2>Network <span class="live" aria-hidden="true"></span><span class="h-note">every request this tab makes</span></h2>
+      <div class="ncount" aria-live="polite">
+        <div><b id="nc-req">0</b><span>requests</span></div>
+        <div><b id="nc-host">0</b><span>hosts</span></div>
+        <div class="nc-key"><b id="nc-block">0</b><span>blocked by canary</span></div>
+      </div>
+      <ul class="hosts" id="hosts"></ul>
+      <p class="proof"><b>No server ever receives your key.</b> The RPC only sees signed transactions. A canary blocks any request containing your secret.</p>
+      <ol class="net" id="net"></ol>
+    </section>
+
+    <!-- WALLET -->
+    <section class="card" id="card-wallet">
+      <h2>Wallet <span class="h-note">made in this tab</span></h2>
+      <div class="tabs" role="tablist">
+        <button role="tab" class="tab active" data-mode="tab">Tab wallet</button>
+        <button role="tab" class="tab" data-mode="phantom">Phantom mode</button>
+      </div>
+      <div id="w-tab">
+        <div id="w-new" class="hidden">
+          <p class="small">A fresh Solana keypair is made in this tab and stored encrypted (AES-GCM, PBKDF2 600k) in this browser. Only your passphrase opens it.</p>
+          <input type="password" id="pw1" placeholder="passphrase (8+ chars)" autocomplete="new-password" aria-label="Passphrase">
+          <input type="password" id="pw2" placeholder="repeat passphrase" autocomplete="new-password" aria-label="Repeat passphrase">
+          <div class="row"><button class="primary" id="btn-create">Create tab wallet</button><button id="btn-import-show" class="ghost">Import key</button></div>
+          <div id="import-box" class="hidden"><input type="password" id="import-key" placeholder="base58 secret key" aria-label="Secret key to import"><button id="btn-import">Import</button></div>
+        </div>
+        <div id="w-locked" class="hidden">
+          <p class="small">Tab wallet <code id="locked-addr"></code> is locked.</p>
+          <input type="password" id="pw-unlock" placeholder="passphrase" autocomplete="current-password" aria-label="Passphrase">
+          <div class="row"><button class="primary" id="btn-unlock">Unlock</button><button class="ghost danger" id="btn-forget">Forget wallet</button></div>
+        </div>
+        <div id="w-open" class="hidden">
+          <div class="addr"><code id="tab-addr"></code><button class="ghost tiny" id="btn-copy">copy</button></div>
+          <div class="bal"><span id="tab-bal">— SOL</span></div>
+          <div class="row"><input type="number" id="fund-amt" value="0.5" min="0.01" step="0.1" aria-label="SOL to fund"><button class="primary" id="btn-fund">Fund from Phantom</button></div>
+          <div class="row"><button id="btn-withdraw">Withdraw all to Phantom</button><button class="ghost" id="btn-export">Export key</button><button class="ghost" id="btn-lock">Lock</button></div>
+          <pre class="secret hidden" id="secret-out"></pre>
+        </div>
+      </div>
+      <div id="w-phantom" class="hidden">
+        <p class="small">Each trade pops Phantom for you to sign. Nothing is stored in this tab.</p>
+        <button class="primary" id="btn-phantom">Connect Phantom</button>
+        <div class="addr"><code id="ph-addr">not connected</code></div>
+        <div class="bal"><span id="ph-bal">— SOL</span></div>
+      </div>
+
+      <h3>Limits <span class="h-note">enforced in code, whatever the model says</span></h3>
+      <div class="limits">
+        <label>Max SOL / trade<input type="number" id="lim-sol" step="0.05" min="0.001"></label>
+        <label>Max trades / hour<input type="number" id="lim-hour" step="1" min="1" max="120"></label>
+        <label>Slippage %<input type="number" id="lim-slip" step="1" min="1" max="50"></label>
+        <label>Priority fee SOL<input type="number" id="lim-prio" step="0.0001" min="0" max="0.01"></label>
+      </div>
+      <h3>Positions</h3>
+      <ul class="positions" id="positions"><li class="muted">None.</li></ul>
+      <h3>New on pump.fun <span class="h-note" id="feed-count"></span></h3>
+      <ul class="launches" id="launches"></ul>
+    </section>
+  </main>
+</div>
+
+<section class="how" id="how" data-build="4" aria-labelledby="how-h">
+  <div class="sec-head"><h2 id="how-h" class="label">How it works</h2><p>Every number below is a setting in the code, not a promise.</p></div>
+  <ol class="facts">
+    <li><b class="fig">~1 GB</b><span>Qwen2.5-1.5B, downloaded once and cached in your browser. It runs on your GPU through WebGPU and only turns your words into a rule.</span></li>
+    <li><b class="fig acc">0.5%</b><span>of every trade buys &amp; burns $ENCLAVE. Minimum 0.0001 SOL, added inside the same transaction you sign.</span></li>
+    <li><b class="fig">1 SOL</b><span>max per trade and 10 trades an hour by default. The caps live in code — the model can't raise them.</span></li>
+    <li><b class="fig">0 B</b><span>of your key reach the RPC. It sees signed transactions only, and a canary blocks any request carrying the secret.</span></li>
+    <li><b class="fig">1 tab</b><span>is the whole bot. Close it and trading stops. Reopen it and your rules come back disarmed.</span></li>
+  </ol>
+</section>
+
+<section class="onchain" data-build="4" aria-labelledby="oc-h">
+  <div class="sec-head"><h2 id="oc-h" class="label">On-chain counter</h2><p>Read from the fee wallet on Solana, not from this tab.</p></div>
+  <div class="stats" id="stats" aria-busy="true">
+    <div class="st"><b class="fig sk"></b><span>trades</span></div>
+    <div class="st"><b class="fig sk"></b><span>SOL volume</span></div>
+    <div class="st"><b class="fig sk"></b><span>SOL to buy &amp; burn</span></div>
+  </div>
+  <p class="stats-note small muted" id="stats-note"></p>
+  <ol class="last" id="stats-last" hidden></ol>
+</section>
+
+<footer class="foot" data-build="4">
+  <div class="foot-row">
+    <a class="brand" href="/" aria-label="ENCLAVE home">
+      <svg class="mark" viewBox="0 0 1000 1000" aria-hidden="true"><circle cx="500" cy="500" r="325" fill="#F4F4F7" mask="url(#m-slots)"/><rect x="712" y="422" width="113" height="156" fill="#3DE0FF" clip-path="url(#m-disc)"/></svg>
+      <span class="word">ENCLAVE</span>
+    </a>
+    <nav class="links" aria-label="$ENCLAVE links (footer)">
+      <button class="lk ca" data-link="CA" hidden title="Copy contract address"><b>CA</b> <span class="ca-v"></span></button>
+      <a class="lk" data-link="X" hidden target="_blank" rel="noopener">X</a>
+      <a class="lk" data-link="CHART" hidden target="_blank" rel="noopener">Chart</a>
+      <a class="lk buy" data-link="BUY" hidden target="_blank" rel="noopener">Buy $ENCLAVE</a>
+    </nav>
+  </div>
+  <p class="small muted">Model: Qwen2.5 via WebLLM · Trades: PumpPortal · pump.fun</p>
+  <p class="small muted">Not financial advice. Memecoins can go to zero. 0.5% of every trade buys &amp; burns <span class="ticker">$ENCLAVE</span>.</p>
+</footer>
+<script type="module" src="/assets/app.js"></script>
+</body>
+</html>
